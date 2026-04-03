@@ -1,0 +1,258 @@
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.0.18/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.14/index.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.25rem;color:var(--color-text-primary);font-size:15px}
+.lang-toggle{display:flex;gap:6px;margin-bottom:2rem}
+.lt-btn{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;padding:5px 14px;border-radius:99px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.lt-btn.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.kicker{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-danger);margin-bottom:0.85rem}
+.headline-en{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,4vw,34px);line-height:1.2;font-weight:700;color:var(--color-text-primary);margin-bottom:0.45rem}
+.headline-cn{font-family:'Noto Serif SC',serif;font-size:clamp(17px,3vw,24px);line-height:1.4;font-weight:700;color:var(--color-text-primary);margin-bottom:1.1rem}
+.deck-en{font-family:'Inter',sans-serif;font-size:15px;line-height:1.75;color:var(--color-text-secondary);margin-bottom:0.6rem;font-style:italic}
+.deck-cn{font-family:'Noto Serif SC',serif;font-size:14px;line-height:1.85;color:var(--color-text-secondary);margin-bottom:1.25rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:0.85rem 0;border-top:0.5px solid var(--color-border-secondary);border-bottom:0.5px solid var(--color-border-secondary);margin-bottom:2rem}
+.pill{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+
+/* ── METHODOLOGY BLOCK ── */
+.method-block{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:2rem;background:var(--color-background-secondary)}
+.method-header-en{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:0.6rem}
+.method-header-cn{font-family:'Noto Serif SC',serif;font-size:11px;font-weight:700;color:var(--color-text-tertiary);margin-bottom:1rem}
+.method-intro-en{font-family:'Inter',sans-serif;font-size:14px;line-height:1.7;color:var(--color-text-primary);margin-bottom:1rem}
+.method-intro-cn{font-family:'Noto Serif SC',serif;font-size:13px;line-height:1.85;color:var(--color-text-secondary);margin-bottom:1rem;padding-left:0.85rem;border-left:2px solid var(--color-border-secondary)}
+.dim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:0.5rem}
+.dim-cell{background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:0.6rem 0.5rem;border:0.5px solid var(--color-border-tertiary);text-align:center}
+.dim-num{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--color-text-danger)}
+.dim-label-en{font-family:'Inter',sans-serif;font-size:10px;color:var(--color-text-secondary);line-height:1.4;margin-top:3px}
+.dim-label-cn{font-family:'Noto Serif SC',serif;font-size:10px;color:var(--color-text-tertiary);line-height:1.4;margin-top:2px}
+.method-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem;padding-top:0.85rem;border-top:0.5px solid var(--color-border-tertiary)}
+.method-meta-item{font-family:'Inter',sans-serif;font-size:11px;color:var(--color-text-secondary)}
+.method-meta-item strong{color:var(--color-text-primary);font-weight:500}
+
+/* ── METRICS ── */
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:1.75rem 0}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.85rem 1rem}
+.mc-lbl{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:0.3rem}
+.mc-val{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;line-height:1.1}
+.mc-sub{font-family:'Inter',sans-serif;font-size:10.5px;color:var(--color-text-tertiary);margin-top:3px}
+.red{color:var(--color-text-danger)}.amber{color:var(--color-text-warning)}.blue{color:var(--color-text-info)}
+
+/* ── BODY ── */
+.section{margin:2rem 0}
+.sh-en{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;color:var(--color-text-primary);margin-bottom:0.25rem}
+.sh-cn{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--color-text-secondary);margin-bottom:0.85rem}
+.body-en{font-family:'Inter',sans-serif;font-size:15px;line-height:1.75;color:var(--color-text-primary);margin-bottom:0.85rem}
+.body-cn{font-family:'Noto Serif SC',serif;font-size:14px;line-height:1.85;color:var(--color-text-secondary);margin-bottom:0.85rem;border-left:2px solid var(--color-border-secondary);padding-left:1rem}
+.pq{border-left:3px solid var(--color-text-danger);padding:0.5rem 0 0.5rem 1.1rem;margin:1.5rem 0}
+.pq-en{font-family:'Playfair Display',Georgia,serif;font-size:17px;font-style:italic;line-height:1.55;color:var(--color-text-primary);margin-bottom:0.3rem}
+.pq-cn{font-family:'Noto Serif SC',serif;font-size:13px;color:var(--color-text-secondary);line-height:1.75}
+.alert{border-radius:var(--border-radius-md);padding:1rem 1.25rem;margin:1.5rem 0;border:0.5px solid var(--color-border-secondary)}
+.alert.danger{background:var(--color-background-danger)}.alert.warning{background:var(--color-background-warning)}.alert.info{background:var(--color-background-info)}
+.alert-lbl{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem}
+.alert.danger .alert-lbl{color:var(--color-text-danger)}.alert.warning .alert-lbl{color:var(--color-text-warning)}.alert.info .alert-lbl{color:var(--color-text-info)}
+.alert-en{font-family:'Inter',sans-serif;font-size:14px;line-height:1.65;color:var(--color-text-primary);margin-bottom:0.4rem}
+.alert-cn{font-family:'Noto Serif SC',serif;font-size:13px;line-height:1.75;color:var(--color-text-secondary)}
+table.dt{width:100%;border-collapse:collapse;margin:1.25rem 0;font-family:'Inter',sans-serif;font-size:13px}
+table.dt th{font-size:10px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--color-text-secondary);padding:0 0 0.55rem;text-align:left;border-bottom:0.5px solid var(--color-border-secondary)}
+table.dt td{padding:0.55rem 0;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top}
+table.dt td:last-child{text-align:right;color:var(--color-text-secondary)}
+.badge{display:inline-block;font-family:'Inter',sans-serif;font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px}
+.badge.r{background:var(--color-background-danger);color:var(--color-text-danger)}
+.badge.a{background:var(--color-background-warning);color:var(--color-text-warning)}
+.badge.g{background:var(--color-background-success);color:var(--color-text-success)}
+.badge.b{background:var(--color-background-info);color:var(--color-text-info)}
+.badge.n{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1.25rem 0}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:1.25rem 0}
+.col-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.9rem 1rem;border:0.5px solid var(--color-border-tertiary)}
+.col-title{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-text-secondary);margin-bottom:0.45rem}
+.col-en{font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;color:var(--color-text-primary);margin-bottom:0.3rem}
+.col-cn{font-family:'Noto Serif SC',serif;font-size:12px;line-height:1.7;color:var(--color-text-secondary)}
+
+/* ── CTA BLOCK ── */
+.cta-block{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-top:2rem;background:var(--color-background-secondary)}
+.cta-en{font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;color:var(--color-text-primary);margin-bottom:0.6rem}
+.cta-cn{font-family:'Noto Serif SC',serif;font-size:14px;line-height:1.85;color:var(--color-text-secondary)}
+.hashtags{font-family:'Inter',sans-serif;font-size:12px;color:var(--color-text-info);margin-top:1.5rem;line-height:2.2}
+.footnote{font-family:'Inter',sans-serif;font-size:11.5px;color:var(--color-text-tertiary);border-top:0.5px solid var(--color-border-tertiary);padding-top:1rem;margin-top:1.5rem}
+@media(max-width:520px){.dim-grid{grid-template-columns:repeat(3,1fr)}.two-col,.three-col{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+<div class="lang-toggle">
+  <button class="lt-btn active" onclick="setLang('both',event)">中英 · Bilingual</button>
+  <button class="lt-btn" onclick="setLang('en',event)">English only</button>
+  <button class="lt-btn" onclick="setLang('cn',event)">仅中文</button>
+</div>
+
+<div class="kicker">Personal Intelligence System · Output #1 · April 3, 2026</div>
+<div class="headline-en en-only">I Built a System to Track the Hormuz Crisis.<br>Here Is What It Is Telling Me About LPG Markets.</div>
+<div class="headline-cn cn-only">我搭建了一套系统追踪霍尔木兹危机。<br>这是它今天告诉我关于LPG市场的事。</div>
+<div class="deck-en en-only">For the past month I have been running a personal geopolitical intelligence pipeline — scanning public sources across five structured dimensions, synthesising signals daily. This post is its output. The method matters as much as the conclusion.</div>
+<div class="deck-cn cn-only">过去一个月，我一直在运行一套个人地缘政治情报管道——跨五个结构化维度扫描公开信息源，每日综合信号。这篇文章是它的输出。方法论与结论同样重要。</div>
+
+<div class="meta-row">
+  <span class="pill">LPG / NGL</span><span class="pill">VLGC Freight</span><span class="pill">CP–FEI Spread</span><span class="pill">Hormuz</span><span class="pill">Systematic Analysis</span><span class="pill">April 3, 2026</span>
+</div>
+
+<!-- ══ METHODOLOGY BLOCK ══ -->
+<div class="method-block">
+  <div class="method-header-en en-only">My Framework — How This Analysis Is Built</div>
+  <div class="method-header-cn cn-only">我的分析框架 — 这份分析是如何构建的</div>
+  <div class="method-intro-en en-only">Most market commentary on geopolitical events is reactive and unsystematic. I wanted something different: a repeatable, structured process that forces me to look at the same five dimensions every time a crisis develops, track signal changes over time, and separate what I know from what I am inferring. I built this as a personal project — automated collection from public sources (Reuters, Google News syndication), structured extraction, and daily synthesis. No proprietary data. No insider information. Just a disciplined framework applied consistently.</div>
+  <div class="method-intro-cn cn-only">大多数关于地缘政治事件的市场评论是被动且无系统的。我想要不同的东西：一套可重复、结构化的流程，迫使我在每次危机发展时审视相同的五个维度，追踪信号随时间的变化，并区分已知信息与推断结论。这是我作为个人项目构建的——基于公开信息源（路透社、Google News联合供稿）的自动化采集、结构化提取与每日综合。没有专有数据，没有内部信息，只是一套被一贯执行的纪律性框架。</div>
+  <div class="dim-grid">
+    <div class="dim-cell"><div class="dim-num">①</div><div class="dim-label-en en-only">Hormuz Physical Status</div><div class="dim-label-cn cn-only">霍尔木兹物理状态</div></div>
+    <div class="dim-cell"><div class="dim-num">②</div><div class="dim-label-en en-only">Negotiation Channels</div><div class="dim-label-cn cn-only">谈判渠道</div></div>
+    <div class="dim-cell"><div class="dim-num">③</div><div class="dim-label-en en-only">Iranian Regime Behaviour</div><div class="dim-label-cn cn-only">伊朗政权行为</div></div>
+    <div class="dim-cell"><div class="dim-num">④</div><div class="dim-label-en en-only">Energy Market Signals</div><div class="dim-label-cn cn-only">能源市场信号</div></div>
+    <div class="dim-cell"><div class="dim-num">⑤</div><div class="dim-label-en en-only">US Domestic Politics</div><div class="dim-label-cn cn-only">美国国内政治</div></div>
+  </div>
+  <div class="method-meta">
+    <div class="method-meta-item">Sources: <strong>Reuters · Google News</strong></div>
+    <div class="method-meta-item">Window: <strong>72 hours · 15 articles</strong></div>
+    <div class="method-meta-item">Data: <strong>Public only</strong></div>
+    <div class="method-meta-item">Run: <strong>2026-04-03 12:00 UTC</strong></div>
+  </div>
+</div>
+
+<!-- SIGNAL SNAPSHOT -->
+<div class="metrics-row">
+  <div class="mc"><div class="mc-lbl">Brent Spot</div><div class="mc-val red">$141</div><div class="mc-sub">Highest since 2008</div></div>
+  <div class="mc"><div class="mc-lbl">Brent Sep Futures</div><div class="mc-val amber">$86</div><div class="mc-sub">vs $109 front month — extreme backwardation</div></div>
+  <div class="mc"><div class="mc-lbl">VLGC US Gulf–Japan</div><div class="mc-val red">$146/mt</div><div class="mc-sub">~2× pre-crisis norm</div></div>
+  <div class="mc"><div class="mc-lbl">Brent MoM (Mar)</div><div class="mc-val red">+64%</div><div class="mc-sub">Record monthly gain</div></div>
+  <div class="mc"><div class="mc-lbl">Critical Deadline</div><div class="mc-val red">Apr 6</div><div class="mc-sub">Grid strike ultimatum · T–3</div></div>
+</div>
+
+<!-- WHAT FRAMEWORK REVEALS -->
+<div class="section">
+  <div class="sh-en en-only">What the Framework Is Revealing — Five Dimensions, One Picture</div>
+  <div class="sh-cn cn-only">框架揭示的信号 — 五个维度，一幅图景</div>
+  <div class="body-en en-only">Running the same five dimensions every day creates something single articles cannot: a signal trajectory. Here is what I am reading this week, and why the combination matters more than any individual data point.</div>
+  <div class="body-cn cn-only">每天运行相同的五个维度，构建出单篇文章无法提供的东西：信号轨迹。以下是我本周的读数，以及为什么组合信号比任何单一数据点都更重要。</div>
+
+  <table class="dt">
+    <thead><tr><th>Dimension · 维度</th><th>This Week's Signal · 本周信号</th><th>Trajectory · 趋势</th></tr></thead>
+    <tbody>
+      <tr><td>① Hormuz<br><span style="color:var(--color-text-tertiary);font-size:11px">霍尔木兹</span></td><td>Effective blockade. Saudi EW pipeline maxed at 7 mb/d. UAE exporting via Fujairah. Ships rerouting Cape of Good Hope.</td><td><span class="badge r">Negative</span></td></tr>
+      <tr><td>② Negotiations<br><span style="color:var(--color-text-tertiary);font-size:11px">谈判渠道</span></td><td>Vance communicating via Pakistan. New mediator axis: Pakistan–Turkey–Egypt. Araghchi shifted from "no talks" → "reviewing proposals" in 8 days.</td><td><span class="badge g">Cautious positive</span></td></tr>
+      <tr><td>③ Iranian Regime<br><span style="color:var(--color-text-tertiary);font-size:11px">伊朗政权</span></td><td>IRGC expanding target set to commercial infrastructure (Bahrain AWS). Drafting formal maritime passage legislation. No elite defection signals.</td><td><span class="badge r">Escalation</span></td></tr>
+      <tr><td>④ Energy Markets<br><span style="color:var(--color-text-tertiary);font-size:11px">能源市场</span></td><td>$141 Brent spot. WTI trading above Brent (rare inversion). Extreme backwardation. VLGC freight at historical highs.</td><td><span class="badge r">Escalation</span></td></tr>
+      <tr><td>⑤ US Politics<br><span style="color:var(--color-text-tertiary);font-size:11px">美国政治</span></td><td>Trump approval 36% (term low). Gasoline $4/gal. Republican Congressional dissent emerging. No exit timeline given.</td><td><span class="badge a">Deteriorating</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="body-en en-only">The combination tells a specific story: diplomatic signals exist but are weaker than the escalatory structural forces. And there is a hard deadline — April 6 — that my framework flagged as the single most important variable this week, buried across multiple dimensions simultaneously.</div>
+  <div class="body-cn cn-only">组合信号讲述了一个具体故事：外交信号存在，但弱于升级的结构性力量。有一个硬性截止日期——4月6日——我的框架在多个维度中同时捕捉到这一信号，将其标记为本周最重要的单一变量。</div>
+</div>
+
+<!-- LPG DEEP DIVE -->
+<div class="section">
+  <div class="sh-en en-only">The LPG Supply Chain Under the Headline Numbers</div>
+  <div class="sh-cn cn-only">头条数字之下的LPG供应链</div>
+  <div class="body-en en-only">Crude price headlines capture attention. But for those working in LPG and gas markets, the structural dislocation happening one layer beneath is more consequential. The Persian Gulf accounts for approximately 45–50% of global seaborne LPG trade. The bypass alternatives — Fujairah exports, Cape rerouting — are real but structurally insufficient. Effective LPG supply to Asia is estimated to be down 25–35% from pre-crisis levels.</div>
+  <div class="body-cn cn-only">原油价格头条吸引眼球。但对于从事LPG和天然气市场的人而言，其下层正在发生的结构性错位更具实质影响。波斯湾约占全球LPG海运贸易量的45%至50%。替代方案——富查伊拉出口、好望角改道——确实存在，但在结构上远不充分。亚洲实际LPG到港供应量估计较危机前下降25%至35%。</div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-title">VLGC Freight Anatomy · 运费解剖</div>
+      <div class="col-en en-only">$146/mt (US Gulf–Japan) vs ~$60/mt pre-crisis. Three compounding forces: vessel diversion onto Cape routes (+10–14 days per voyage, shrinking effective fleet capacity ~35%), war risk insurance surging 8–12× for Gulf transits, and Asian buyer demand shifting to US Gulf and West Africa, loading Atlantic-Pacific routes further.</div>
+      <div class="col-cn cn-only">$146/mt（美湾–日本），危机前约$60/mt。三股力量叠加：船队改道好望角（每航次增加10–14天，有效运力收缩约35%）；海湾航次战争险飙升8–12倍；亚洲买家需求转向美湾和西非，进一步加载大西洋–太平洋航线。</div>
+    </div>
+    <div class="col-card">
+      <div class="col-title">CP–FEI Dislocation · 价差错位</div>
+      <div class="col-en en-only">The CP–FEI spread — the arbitrage barometer of Middle East LPG economics — has broken its historical calibration. Saudi Aramco CP is set monthly against a supply source whose physical reliability has collapsed. Spot cargoes are trading at 40–60% premiums over CP. Market participants with positions structured around historical CP–FEI correlations are under significant mark-to-market pressure.</div>
+      <div class="col-cn cn-only">CP–FEI价差——中东LPG套利经济性的晴雨表——已突破历史校准区间。沙特阿美CP按月定价，而其实物可靠性已崩溃。现货货物较CP溢价40%–60%。基于历史CP–FEI相关性构建仓位的市场参与者，正承受显著的盯市压力。</div>
+    </div>
+  </div>
+
+  <div class="alert warning">
+    <div class="alert-lbl">PDH Margin Signal · PDH利润信号</div>
+    <div class="alert-en">China's PDH sector (installed capacity >18 million mt/year propane) is experiencing acute feedstock cost pressure. When landed propane costs erode operating margins toward cash break-even, utilisation rates fall — a demand destruction dynamic that eventually caps LPG price upside but creates significant near-term pain for operators with pre-crisis term supply structures.</div>
+    <div class="alert-cn">中国PDH行业（丙烷安装产能超1,800万吨/年）正经历严峻的原料成本压力。当到岸丙烷成本将运营利润侵蚀至现金盈亏平衡点时，开工率下降——这一需求破坏动态最终将压制LPG价格上行空间，但对持有危机前长约供应结构的运营商造成显著的近期痛苦。</div>
+  </div>
+</div>
+
+<!-- SCENARIOS -->
+<div class="section">
+  <div class="sh-en en-only">April 6: The Inflection My Framework Is Watching</div>
+  <div class="sh-cn cn-only">4月6日：框架正在追踪的拐点</div>
+  <div class="body-en en-only">The most important date in LPG/VLGC markets right now is not in any freight report. The Trump administration has deferred strikes on Iran's electrical grid to April 6 — a coercive deadline designed to force ceasefire engagement. It appeared simultaneously across Dimensions ②, ③, and ⑤ of my framework, which is how I know it matters. The three scenarios my system generates:</div>
+  <div class="body-cn cn-only">当前LPG/VLGC市场最重要的日期，不在任何运价报告中。特朗普政府已将对伊朗电网的打击推迟至4月6日——这是一个旨在迫使停火接触的强制性截止日期。它同时出现在我框架的第②、③、⑤维度中，这正是我判断其重要性的方式。我的系统生成三种情景：</div>
+  <div class="three-col">
+    <div class="col-card" style="border-top:2px solid var(--color-text-success)">
+      <div class="col-title" style="color:var(--color-text-success)">A · Negotiated Pause<br>谈判暂停</div>
+      <div class="col-en en-only">Deal before Apr 6. Brent →$95–105. VLGC freight softens. ME LPG flows partially resume. CP–FEI compresses. Probability: Low–Medium.</div>
+      <div class="col-cn cn-only">4月6日前达成协议。布伦特→$95–105。运费回软。中东LPG流量部分恢复。CP–FEI收窄。概率：低至中等。</div>
+    </div>
+    <div class="col-card" style="border-top:2px solid var(--color-text-warning)">
+      <div class="col-title" style="color:var(--color-text-warning)">B · Strikes, Contained<br>打击，可控</div>
+      <div class="col-en en-only">Strikes proceed, limited escalation. Brent →$120–130. VLGC elevated 4–8 more weeks. PDH utilisation falls further. Most probable outcome.</div>
+      <div class="col-cn cn-only">打击进行，有限升级。布伦特→$120–130。运费再维持4–8周高位。PDH开工率进一步下降。最可能结果。</div>
+    </div>
+    <div class="col-card" style="border-top:2px solid var(--color-text-danger)">
+      <div class="col-title" style="color:var(--color-text-danger)">C · Full Escalation<br>全面升级</div>
+      <div class="col-en en-only">Proxy network activation (Houthis, Hezbollah, Red Sea, East Med). Brent breaks $150. Gulf-origin VLGC market effectively freezes. Force majeure risk activates. Tail risk — materially underpriced.</div>
+      <div class="col-cn cn-only">代理人网络启动（胡塞、真主党、红海、东地中海）。布伦特突破$150。海湾发货VLGC市场实际冻结。不可抗力风险激活。尾部风险——市场实质低估。</div>
+    </div>
+  </div>
+</div>
+
+<!-- INDICATORS -->
+<div class="section">
+  <div class="sh-en en-only">Seven Leading Indicators I Am Tracking Daily</div>
+  <div class="sh-cn cn-only">我每日追踪的七个领先指标</div>
+  <div class="body-en en-only">A framework is only useful if it tells you what to watch next. These are the seven signals my system flags as most informative in the current environment:</div>
+  <div class="body-cn cn-only">框架只有在告诉你接下来该观察什么时才有价值。以下是我的系统在当前环境中标记为最具信息量的七个信号：</div>
+  <table class="dt">
+    <thead><tr><th>#</th><th>Indicator · 指标</th><th>Why It Matters · 为何重要</th><th>Freq</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Fujairah LPG loadings<br><span style="font-size:11px;color:var(--color-text-tertiary)">富查伊拉LPG装船量</span></td><td>Proxy for ME bypass capacity utilisation</td><td><span class="badge b">Weekly</span></td></tr>
+      <tr><td>2</td><td>VLGC AG–Japan rate<br><span style="font-size:11px;color:var(--color-text-tertiary)">海湾–日本运费</span></td><td>Direct bellwether of perceived transit risk</td><td><span class="badge b">Daily</span></td></tr>
+      <tr><td>3</td><td>Mont Belvieu vs FEI<br><span style="font-size:11px;color:var(--color-text-tertiary)">MB丙烷 vs FEI</span></td><td>US-to-Asia arbitrage window width</td><td><span class="badge b">Daily</span></td></tr>
+      <tr><td>4</td><td>Aramco CP vs Platts spot<br><span style="font-size:11px;color:var(--color-text-tertiary)">CP与现货背离度</span></td><td>CP credibility as physical reference</td><td><span class="badge n">Monthly</span></td></tr>
+      <tr><td>5</td><td>China PDH utilisation<br><span style="font-size:11px;color:var(--color-text-tertiary)">中国PDH开工率</span></td><td>Demand destruction signal — watch &lt;70%</td><td><span class="badge b">Weekly</span></td></tr>
+      <tr><td>6</td><td>Araghchi public rhetoric<br><span style="font-size:11px;color:var(--color-text-tertiary)">Araghchi公开措辞</span></td><td>Diplomatic leading indicator — trajectory matters more than any single statement</td><td><span class="badge b">Daily</span></td></tr>
+      <tr><td>7</td><td>UN Security Council vote<br><span style="font-size:11px;color:var(--color-text-tertiary)">安理会投票 · Apr 4</span></td><td>China veto = no multilateral framework → prolongs blockade</td><td><span class="badge r">Apr 4</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CONCLUSION -->
+<div class="section">
+  <div class="sh-en en-only">What the System Tells Me — and What It Cannot</div>
+  <div class="sh-cn cn-only">系统告诉我的——以及它无法告诉我的</div>
+  <div class="body-en en-only">The framework's clearest output this week: Scenario B is the most probable path, implying VLGC freight sustained above $120/mt, CP–FEI dislocation for another 6–8 weeks, and continued PDH margin compression. Scenario C remains materially underpriced by markets.</div>
+  <div class="body-cn cn-only">框架本周最清晰的输出：情景B是最可能路径，意味着VLGC运费持续维持在$120/mt以上，CP–FEI错位再延续6–8周，以及PDH利润持续压缩。情景C仍被市场实质性低估。</div>
+  <div class="body-en en-only">What it cannot tell me: the precise timing of a diplomatic breakthrough, or what happens inside Tehran. No framework eliminates uncertainty — it structures it. The honest output of systematic analysis is not a confident prediction. It is a cleaner map of the range of outcomes, and a shorter list of what to watch next.</div>
+  <div class="body-cn cn-only">它无法告诉我的：外交突破的精确时机，或德黑兰内部发生的事情。没有任何框架能消除不确定性——它只是将其结构化。系统性分析的诚实输出不是一个自信的预测，而是更清晰的结果范围地图，以及更短的下一步观察清单。</div>
+  <div class="pq">
+    <div class="pq-en en-only">The strait will reopen. The question is how much of the LPG market's pricing architecture gets permanently recalibrated before it does — and whether the analytical frameworks we use were designed for a world where Hormuz functions.</div>
+    <div class="pq-cn cn-only">海峡终将重开。问题是：在此之前，LPG市场有多少定价体系将被永久重新校准——以及我们所使用的分析框架，是否是为霍尔木兹正常运转的世界而设计的。</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-block">
+  <div class="cta-en en-only">I plan to publish the next output of this framework after April 6 — whatever the outcome. If you are working in energy markets, LPG trading, or geopolitical risk and have thoughts on the methodology or the signals I am tracking, I would genuinely like to hear them. The framework improves with different perspectives on the same five dimensions.</div>
+  <div class="cta-cn cn-only">无论4月6日结果如何，我计划在之后发布这套框架的下一次输出。如果你在能源市场、LPG交易或地缘政治风险领域工作，对方法论或我追踪的信号有想法，我真诚地希望听到你的意见。框架会因对相同五个维度的不同视角而改进。</div>
+</div>
+
+<hr style="border:none;border-top:0.5px solid var(--color-border-secondary);margin:2rem 0">
+
+<div class="hashtags">#LPG #VLGC #EnergyMarkets #HormuzStrait #NGL #Commodities #Petrochemicals #FreightMarkets #EnergyGeopolitics #SystematicAnalysis #CPFEISpread #PDH #GeopoliticalRisk</div>
+
+<div class="footnote">All data sourced from public reporting (Reuters, Google News, April 3 2026). This analysis was developed independently as a personal intellectual project. It does not represent the views of any employer, client, or affiliated organisation, and does not constitute investment advice.</div>
+</div>
+
+<script>
+function setLang(l,e){
+  document.querySelectorAll('.lt-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.en-only').forEach(el=>el.style.display=l==='cn'?'none':'');
+  document.querySelectorAll('.cn-only').forEach(el=>el.style.display=l==='en'?'none':'');
+}
+</script>
